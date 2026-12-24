@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escala dos Ministros</title>
+<meta name="theme-color" content="#5B3A1E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ministros">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root { --marrom:#5B3A1E; --fundo:#FBF7F0; --texto:#2B2118; --cinza:#6E6358; --linha:#E6DCCB; --verde:#3E6B37; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--fundo); color:var(--texto); font-family:Arial, Helvetica, sans-serif; }
+  /* modo app: só o app, tela cheia */
+  #app { position:fixed; inset:0; width:100%; height:100%; border:0; display:none; background:var(--fundo); }
+  #carregando { position:fixed; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:14px; font-size:20px; color:var(--cinza); }
+  #carregando img { width:96px; height:96px; border-radius:22px; }
+  /* modo instalação */
+  #inst { display:none; max-width:520px; margin:0 auto; padding:24px 20px 40px; font-size:19px; line-height:1.45; }
+  .topo { text-align:center; margin-bottom:18px; }
+  .topo img { width:108px; height:108px; border-radius:24px; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  h1 { font-size:26px; margin:12px 0 4px; color:var(--marrom); }
+  .sub { color:var(--cinza); font-size:17px; }
+  .caixa { background:#fff; border:2px solid var(--linha); border-radius:16px; padding:18px; margin:16px 0; }
+  .grande { display:block; width:100%; padding:20px 16px; font-size:23px; font-weight:bold; color:#fff; background:var(--marrom);
+            border:0; border-radius:16px; cursor:pointer; text-align:center; text-decoration:none; }
+  .grande.verde { background:var(--verde); }
+  .sec { display:block; width:100%; margin-top:12px; padding:14px; font-size:18px; color:var(--marrom); background:#fff;
+         border:2px solid var(--marrom); border-radius:14px; text-align:center; text-decoration:none; cursor:pointer; }
+  ol { padding-left:24px; margin:8px 0 0; }
+  ol li { margin:12px 0; }
+  .ic { display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:34px; padding:0 6px; border-radius:8px;
+        background:#EFE6D8; font-weight:bold; vertical-align:middle; margin:0 2px; }
+  .ok { border-color:#9FB59A; background:#F1F7EF; }
+  .oculto { display:none; }
+  .rodape { text-align:center; font-size:14px; color:var(--cinza); margin-top:26px; }
+</style>
+</head>
+<body>
+
+<iframe id="app" title="Escala dos Ministros" allow="clipboard-write"></iframe>
+<div id="carregando"><img src="icone-192.png" alt=""><div>Abrindo o app…</div></div>
+
+<main id="inst">
+  <div class="topo">
+    <img src="icone-192.png" alt="Ícone do app">
+    <h1>Escala dos Ministros</h1>
+    <div class="sub">Paróquia São Francisco de Assis</div>
+  </div>
+
+  <!-- Android com botão de instalar -->
+  <section id="sAndroid" class="oculto">
+    <div class="caixa">Toque no botão abaixo e depois em <b>Instalar</b>. O ícone do app vai aparecer na tela inicial do seu celular.</div>
+    <button class="grande" id="btnInstalar">📲 Instalar o app no meu celular</button>
+  </section>
+
+  <!-- instalado agora -->
+  <section id="sPronto" class="oculto">
+    <div class="caixa ok">✅ <b>Pronto! O app foi instalado.</b><br>Agora feche esta página e abra pelo ícone <b>“Ministros”</b> na tela inicial do celular.</div>
+  </section>
+
+  <!-- já instalado -->
+  <section id="sJa" class="oculto">
+    <div class="caixa ok">✅ <b>O app já está instalado neste celular.</b><br>Procure o ícone <b>“Ministros”</b> na tela inicial.</div>
+  </section>
+
+  <!-- aberto dentro do WhatsApp ou sem botão -->
+  <section id="sSemBotao" class="oculto">
+    <div class="caixa">
+      <b>Para instalar:</b>
+      <ol>
+        <li>Toque nos <span class="ic">⋮</span> (três pontinhos) no alto da tela.</li>
+        <li>Se aparecer <b>“Abrir no Chrome”</b>, toque nele e depois volte a esta página: o botão de instalar vai aparecer.</li>
+        <li>Se já estiver no Chrome, toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b> e confirme.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- iPhone -->
+  <section id="sIphone" class="oculto">
+    <div class="caixa">
+      <b>No iPhone, são 3 toques:</b>
+      <ol>
+        <li>Abra esta página no <b>Safari</b> (a bússola azul). Se ela abriu dentro do WhatsApp, toque em <span class="ic">⋯</span> ou na bússola e escolha <b>“Abrir no Safari”</b>.</li>
+        <li>Toque no botão <b>Compartilhar</b>
+          <span class="ic"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1v13M5 6l5-5 5 5" fill="none" stroke="#2B6CB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10H2v11h16V10h-2" fill="none" stroke="#2B6CB0" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          (um quadrado com uma seta para cima, embaixo ou no alto da tela).</li>
+        <li>Role a lista e toque em <b>“Adicionar à Tela de Início”</b> e depois em <b>Adicionar</b>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- computador -->
+  <section id="sPc" class="oculto">
+    <div class="caixa">Este link é para abrir <b>no celular</b>. Mande para você mesmo pelo WhatsApp e abra lá.</div>
+  </section>
+
+  <a class="sec" id="lnkAbrir" href="#">Abrir o app sem instalar</a>
+  <div class="rodape">Dúvidas? Fale com o coordenador dos ministros.</div>
+</main>
+
+<script>
+/* ======== ENDEREÇO DO APP (o link /exec do Apps Script) ======== */
+var APP_URL = 'https://script.google.com/macros/s/AKfycbybAWIkJg-HyWl0La5Yzbd8qmKChUf5-7ysJr7d7nILZhHID_M69vXaDJKW_xWg6UsQrQ/exec';
+/* =============================================================== */
+
+var ua = navigator.userAgent || '';
+var ehIphone = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var ehAndroid = /Android/i.test(ua);
+var emApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+var promptInstalar = null;
+
+function mostrar(id){ ['sAndroid','sPronto','sJa','sSemBotao','sIphone','sPc'].forEach(function(s){
+  document.getElementById(s).classList.toggle('oculto', s !== id); }); }
+
+function abrirApp(){
+  var f = document.getElementById('app'), c = document.getElementById('carregando');
+  document.getElementById('inst').style.display = 'none';
+  c.style.display = 'flex';
+  f.onload = function(){ c.style.display = 'none'; f.style.display = 'block'; };
+  f.src = APP_URL;
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+
+if (emApp) {
+  abrirApp();                                   // aberto pelo ícone: vai direto para o app
+} else {
+  document.getElementById('inst').style.display = 'block';
+  document.getElementById('lnkAbrir').href = APP_URL;
+
+  if (ehIphone) mostrar('sIphone');
+  else if (!ehAndroid) mostrar('sPc');
+  else {
+    mostrar('sSemBotao');                       // até o Chrome oferecer a instalação
+    if (navigator.getInstalledRelatedApps) {
+      navigator.getInstalledRelatedApps().then(function(l){ if (l && l.length && !promptInstalar) mostrar('sJa'); }).catch(function(){});
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); promptInstalar = e; mostrar('sAndroid');
+  });
+  document.getElementById('btnInstalar').onclick = function(){
+    if (!promptInstalar) { mostrar('sSemBotao'); return; }
+    promptInstalar.prompt();
+    promptInstalar.userChoice.then(function(r){
+      if (r.outcome === 'accepted') mostrar('sPronto');
+      promptInstalar = null;
+    });
+  };
+  window.addEventListener('appinstalled', function(){ mostrar('sPronto'); });
+}
+</script>
+</body>
+</html>
