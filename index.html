@@ -46,6 +46,14 @@
 <iframe id="app" title="Escala dos Ministros" allow="clipboard-write"></iframe>
 <div id="carregando"><img src="icone-192.png" alt=""><div>Abrindo o app…</div></div>
 
+<!-- app instalado, mas sem internet -->
+<div id="semNet" style="display:none; max-width:520px; margin:0 auto; padding:32px 20px; font-size:19px; line-height:1.45">
+  <div class="topo"><img src="icone-192.png" alt=""><h1 id="snTit">Sem internet</h1></div>
+  <div class="caixa" id="snTxt"></div>
+  <a class="grande" href="rito.html">🙏 Rezar o rito com o doente<br><span style="font-size:16px;font-weight:normal">Funciona sem internet</span></a>
+  <button class="sec" id="snDeNovo">Tentar abrir o app de novo</button>
+</div>
+
 <main id="inst">
   <div class="topo">
     <img src="icone-192.png" alt="Ícone do app">
@@ -118,13 +126,41 @@ var promptInstalar = null;
 function mostrar(id){ ['sAndroid','sPronto','sJa','sSemBotao','sIphone','sPc'].forEach(function(s){
   document.getElementById(s).classList.toggle('oculto', s !== id); }); }
 
+var ABERTO = false, ESPERA = null, VEZ = 0;
 function abrirApp(){
   var f = document.getElementById('app'), c = document.getElementById('carregando');
+  var vez = ++VEZ, carregou = false, temSinal = false;
   document.getElementById('inst').style.display = 'none';
+  document.getElementById('semNet').style.display = 'none';
   c.style.display = 'flex';
-  f.onload = function(){ c.style.display = 'none'; f.style.display = 'block'; };
+  ABERTO = false;
+  clearTimeout(ESPERA);
+  if (navigator.onLine === false) { semInternet(false); return; }
+  function pronto(){
+    if (vez !== VEZ || !carregou || !temSinal) return;
+    ABERTO = true; clearTimeout(ESPERA);
+    c.style.display = 'none'; document.getElementById('semNet').style.display = 'none'; f.style.display = 'block';
+  }
+  f.onload = function(){ carregou = true; pronto(); };
   f.src = APP_URL;
+  // busca um arquivo pequeno desta página, sem usar a cópia guardada: se falhar, não há internet
+  fetch('manifest.webmanifest?rede=' + Date.now(), { cache:'no-store' })
+    .then(function(){ temSinal = true; pronto(); })
+    .catch(function(){ if (vez === VEZ) { VEZ++; semInternet(false); } });
+  ESPERA = setTimeout(function(){ if (!ABERTO) semInternet(true); }, 15000);
 }
+/* lenta = o sinal existe, mas está fraco: o app continua tentando abrir por trás */
+function semInternet(lenta){
+  if (!lenta) clearTimeout(ESPERA);
+  document.getElementById('carregando').style.display = 'none';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('snTit').textContent = lenta ? 'Internet muito lenta' : 'Sem internet';
+  document.getElementById('snTxt').textContent = lenta ? 'O app ainda está tentando abrir. Se precisar, use o rito que está guardado no celular.' :
+    'O app precisa de internet. O rito da comunhão aos doentes está guardado no celular e pode ser usado agora.';
+  document.getElementById('semNet').style.display = 'block';
+}
+document.getElementById('snDeNovo').onclick = abrirApp;
+window.addEventListener('online', function(){ if (emApp && !ABERTO) abrirApp(); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 
