@@ -43,7 +43,7 @@
 </head>
 <body>
 
-<iframe id="app" title="Escala dos Ministros" allow="clipboard-write"></iframe>
+<iframe id="app" title="Escala dos Ministros" allow="clipboard-write; web-share"></iframe>
 <div id="carregando"><img src="icone-192.png" alt=""><div>Abrindo o app…</div></div>
 
 <!-- app instalado, mas sem internet -->
@@ -161,6 +161,16 @@ function semInternet(lenta){
 }
 document.getElementById('snDeNovo').onclick = abrirApp;
 window.addEventListener('online', function(){ if (emApp && !ABERTO) abrirApp(); });
+
+/* o app pede para abrir o Compartilhar do celular (mensagem para o grupo do WhatsApp); só aceita pedido vindo do app */
+window.addEventListener('message', function(e){
+  if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data || typeof e.data.compartilhar !== 'string') return;
+  function diz(ok){ try { e.source.postMessage({ compartilhou: ok }, e.origin); } catch (x) {} }
+  if (!navigator.share) { diz(false); return; }
+  var t = setTimeout(function(){ diz(true); }, 500);          // a janela abriu
+  navigator.share({ text: e.data.compartilhar.slice(0, 4000) }).catch(function(x){
+    if (x.name !== 'AbortError') { clearTimeout(t); diz(false); } });
+});
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 
