@@ -1,6 +1,6 @@
 /* Service worker: permite instalar o app e guarda no celular a página e o rito, para abrir sem internet.
    Ao mudar index.html ou rito.html, aumente o número em CACHE. */
-const CACHE = 'ministros-v2';
+const CACHE = 'ministros-v3';
 const ARQUIVOS = ['./', './index.html', './rito.html', './manifest.webmanifest', './icone-192.png', './icone-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS.map(a => new Request(a, { cache: 'reload' })))));
